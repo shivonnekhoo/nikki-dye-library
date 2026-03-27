@@ -1,0 +1,22 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model DyeCode {
+  id          Int      @id @default(autoincrement())
+  outfitName  String
+  code        String
+  category    String   @default("其他")
+  description String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  upvotes     Int      @default(0)
+}
